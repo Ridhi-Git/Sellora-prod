@@ -72,10 +72,15 @@ sent to anyone**: only `.pub` files travel.
 5. **ERP teammate (sudo):** `sudo bash /opt/sellora/setup-deploy-sellora-user.sh`. It ends with
    "DONE: deploy-sellora can only run …" (and "DONE: sellora-ops …" if step 4 was done). If it prints an ssh allow-list
    (`allowusers …`), add `deploy-sellora` (and `sellora-ops`) to it, as was done for `deploy-setu`.
-6. **ERP teammate:** the droplet already signs in to GitHub's image store (ghcr.io) for R-one, Flowmerce and Setu. That
-   sign-in must also read the two new private images `ghcr.io/ravikumar7357/sellora-backend` and `…/sellora-frontend`
-   (a classic token with `read:packages` covers them; a fine-grained one needs them added). Step 9 shows it: the pull
-   fails if not.
+6. **ERP teammate (sudo):** Sellora's own sign-in to GitHub's image store (ghcr.io). The droplet already has one, for R-one,
+   Flowmerce and Setu. **Leave that one alone:** Docker keeps one sign-in per image store, so a second `docker login ghcr.io`
+   replaces it, and their next deploys can't pull. Sellora's goes in a folder of its own, which only `deploy-sellora.sh` uses:
+   `sudo install -d -m 700 -o root -g root /opt/sellora/.docker`, then
+   `sudo docker --config /opt/sellora/.docker login ghcr.io -u <GitHub user name>`. The password it asks for is a classic
+   token with **only** `read:packages`, of an account that can read the two private images
+   `ghcr.io/ridhi-git/sellora-backend` and `…/sellora-frontend` (typed there, never in chat, git or a file on a PC). Check:
+   `sudo docker --config /opt/sellora/.docker compose version` answers with a version. Step 9 shows whether the token can
+   read the images: the pull fails if not, and nothing running is touched.
 7. **Ravi (GitHub admin):** in the sellora repository, Settings → Environments: `sellora-test` and `sellora-live`
    (branch `main` only; `sellora-live` with a **required reviewer**). In **both**, three secrets:
    `SELLORA_DEPLOY_HOST` = `143.244.134.189`, `SELLORA_DEPLOY_KNOWN_HOSTS` = the same line as in `flowmerce-production`,

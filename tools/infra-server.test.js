@@ -48,7 +48,7 @@ test('compose: two services, no published port, on the external edge network, th
     assert.match(s, /cap_drop: \[ALL\]/);
     assert.match(s, new RegExp('mem_limit: ' + mem + '\\n'));
     assert.match(s, new RegExp('memswap_limit: ' + mem + '\\n'), 'never the droplet\'s swap');
-    assert.match(s, /image: ghcr\.io\/ravikumar7357\/sellora-(backend|frontend):\$\{IMAGE_TAG:\?/, 'no "latest": IMAGE_TAG must be set');
+    assert.match(s, /image: ghcr\.io\/ridhi-git\/sellora-(backend|frontend):\$\{IMAGE_TAG:\?/, 'no "latest": IMAGE_TAG must be set');
   }
   assert.match(be, /options: \{ max-size: "20m", max-file: "10", compress: "true" \}/, 'the backend\'s log: weeks, packed');
   assert.match(fe, /options: \{ max-size: "10m", max-file: "5", compress: "true" \}/);

@@ -19,6 +19,7 @@ const DOCKER = `#!/bin/bash
 cd "$SBOX"
 gen=$(cat gen)
 echo "$*" >> asked
+echo "\${DOCKER_CONFIG:-shared}" >> signin
 case "$1 $2" in
   "compose pull") exit 0 ;;
   "compose up") echo $((gen + 1)) > gen; exit 0 ;;
@@ -106,4 +107,13 @@ on('it never stops a deploy: a full disk, a log that cannot be read, a first dep
   const link = make(d => { mkdirSync(join(d, 'elsewhere')); spawnSync('ln', ['-s', join(d, 'elsewhere'), join(d, 'logs')]); });
   assert.equal(link.run().status, 0);
   assert.deepEqual(readdirSync(join(link.dir, 'elsewhere')), []);
+});
+
+on('the image store: Sellora\'s own sign-in when /opt/sellora/.docker is there, else the droplet\'s shared one', make => {
+  const used = b => [...new Set(readFileSync(join(b.dir, 'signin'), 'utf8').trim().split('\n'))];
+  const shared = make(), own = make(d => mkdirSync(join(d, '.docker')));
+  assert.equal(shared.run().status, 0);
+  assert.deepEqual(used(shared), ['shared']);
+  assert.equal(own.run().status, 0);
+  assert.deepEqual(used(own), [join(own.dir, '.docker')]);
 });

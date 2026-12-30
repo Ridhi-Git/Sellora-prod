@@ -28,8 +28,8 @@ tests").
 
 ```
 cd Desktop
-git clone https://github.com/ravikumar7357/sellora.git
-cd sellora
+git clone https://github.com/Ridhi-Git/Sellora-prod.git
+cd Sellora-prod
 npm ci
 npm ci --prefix backend
 ```

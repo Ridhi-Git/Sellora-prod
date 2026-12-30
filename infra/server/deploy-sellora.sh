@@ -14,11 +14,14 @@ TAG="${1:-}"
 [[ "$TAG" =~ ^(test|live)-[0-9a-f]{40}$ ]] || { echo "bad tag: give test-<40-character commit> or live-<40-character commit>"; exit 1; }
 cd /opt/sellora
 [ -f .env ] || { echo "/opt/sellora/.env is missing (setup-deploy-sellora-user.sh makes an empty one)"; exit 1; }
+# Sellora's own sign-in to ghcr.io, if there is one (README.md, step 6). Docker keeps ONE sign-in per image store, and the droplet's is shared
+# with the other projects, whose images have another owner. Without this folder the shared one is used, as before.
+if [ -d .docker ]; then export DOCKER_CONFIG=/opt/sellora/.docker; fi
 
 NEW="$TAG"
 OLD="$(cat .last_good 2>/dev/null || true)"
 CONTAINERS="sellora-backend sellora-frontend"
-IMAGES="ghcr.io/ravikumar7357/sellora-backend ghcr.io/ravikumar7357/sellora-frontend"
+IMAGES="ghcr.io/ridhi-git/sellora-backend ghcr.io/ridhi-git/sellora-frontend"
 WAIT_SECONDS=180
 # The kept logs: this many days, this many MB in all (the oldest go first), and only while the shared disk has this many MB free.
 LOG_DAYS=14

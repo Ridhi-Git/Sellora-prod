@@ -13,7 +13,7 @@ name: sellora
 
 services:
   sellora-backend:
-    image: ghcr.io/ravikumar7357/sellora-backend:${IMAGE_TAG:?IMAGE_TAG must be test-<commit> or live-<commit>; use deploy-sellora.sh}
+    image: ghcr.io/ridhi-git/sellora-backend:${IMAGE_TAG:?IMAGE_TAG must be test-<commit> or live-<commit>; use deploy-sellora.sh}
     container_name: sellora-backend
     restart: unless-stopped
     env_file: .env
@@ -64,7 +64,7 @@ services:
       options: { max-size: "20m", max-file: "10", compress: "true" }
 
   sellora-frontend:
-    image: ghcr.io/ravikumar7357/sellora-frontend:${IMAGE_TAG:?IMAGE_TAG must be test-<commit> or live-<commit>; use deploy-sellora.sh}
+    image: ghcr.io/ridhi-git/sellora-frontend:${IMAGE_TAG:?IMAGE_TAG must be test-<commit> or live-<commit>; use deploy-sellora.sh}
     container_name: sellora-frontend
     restart: unless-stopped
     # The page needs no settings and talks to nobody: it only hands out files. So it is on the front door's network only.
